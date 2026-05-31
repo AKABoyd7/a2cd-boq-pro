@@ -20,6 +20,7 @@ import sys
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
+from typing import Optional
 
 import pandas as pd
 import streamlit as st
@@ -181,7 +182,7 @@ def parse_pdf_to_boq(pdf_data: dict) -> list:
 
     return items
 
-def _match_text_to_boq(text: str) -> dict | None:
+def _match_text_to_boq(text: str) -> Optional[dict]:
     """Try to match a text string to a BOQ item."""
     for pattern, category, name, unit, unit_price in THAI_CONSTRUCTION_PATTERNS:
         if re.search(pattern, text, re.IGNORECASE):
